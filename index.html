@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvey — Top 5</title>
+<style>
+/* ===== TEMAS ===== */
+.t-bold{ /* ousado + fashion */
+  --bg:#FC3B7F; --fg:#FEF1CF; --acc:#0032A8; --accInk:#FEF1CF; --paperInk:#0032A8;
+  --termBg:#0032A8; --termInk:#FEF1CF; --hl:#FF8DB5; --barBg:#FEF1CF; --barInk:#0032A8;
+  --disp:"Bodoni MT","Didot","Bodoni 72","Playfair Display",Georgia,serif; --dispStyle:italic; --dispWeight:800; --dispCase:none; --dispTrack:-.01em; --dispSize:96px;
+}
+.t-cont{ /* contemporâneo */
+  --bg:#018D3E; --fg:#FDF7E6; --acc:#E71506; --accInk:#FDF7E6; --paperInk:#016a2f;
+  --termBg:#013d1c; --termInk:#FDF7E6; --hl:#FF6B5C; --barBg:#E71506; --barInk:#FDF7E6;
+  --disp:"Bahnschrift","DIN Alternate","DIN Condensed","Arial Narrow",Arial,sans-serif; --dispStyle:normal; --dispWeight:700; --dispCase:uppercase; --dispTrack:-.01em; --dispSize:88px;
+}
+.t-tech{ /* tech */
+  --bg:#0131CD; --fg:#FFFFFF; --acc:#B9FC01; --accInk:#0131CD; --paperInk:#0131CD;
+  --termBg:#001a6e; --termInk:#FFFFFF; --hl:#B9FC01; --barBg:#B9FC01; --barInk:#0131CD;
+  --disp:"OCR A Extended","OCR A Std","Cascadia Mono",Consolas,monospace; --dispStyle:normal; --dispWeight:700; --dispCase:uppercase; --dispTrack:-.03em; --dispSize:74px;
+}
+:root{--body:"Segoe UI",system-ui,Arial,sans-serif;--mono:Consolas,"Cascadia Mono","Courier New",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{font-family:var(--body);background:#111;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.2;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+section{position:relative;min-height:100vh;scroll-snap-align:start;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:60px 70px 70px;background:var(--bg);color:var(--fg)}
+.wrap{position:relative;z-index:2;width:100%;max-width:1280px}
+
+/* texturas */
+.dots{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.22;
+  background-image:radial-gradient(var(--fg) 1.2px,transparent 1.7px);background-size:11px 11px;
+  -webkit-mask-image:linear-gradient(115deg,transparent 35%,#000 80%);mask-image:linear-gradient(115deg,transparent 35%,#000 80%)}
+.t-tech .dots{background-image:linear-gradient(var(--fg) 1px,transparent 1px),linear-gradient(90deg,var(--fg) 1px,transparent 1px);background-size:36px 36px;opacity:.09;-webkit-mask-image:none;mask-image:none}
+.t-bold .dots{background-image:repeating-linear-gradient(-45deg,var(--fg) 0 2px,transparent 2px 14px);opacity:.12}
+.slab{position:absolute;z-index:1;pointer-events:none}
+.bignum{position:absolute;z-index:1;right:30px;bottom:-70px;font-family:var(--disp);font-style:var(--dispStyle);font-weight:var(--dispWeight);font-size:440px;line-height:1;color:transparent;-webkit-text-stroke:3px var(--fg);opacity:.18;pointer-events:none}
+
+/* tipografia */
+.label{display:inline-block;font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.12em;background:var(--acc);color:var(--accInk);padding:5px 12px;transform:rotate(-2deg);margin-bottom:14px}
+.title{font-family:var(--disp);font-style:var(--dispStyle);font-weight:var(--dispWeight);text-transform:var(--dispCase);letter-spacing:var(--dispTrack);
+  font-size:var(--dispSize);line-height:.92;color:var(--fg);text-shadow:5px 5px 0 var(--acc)}
+.t-tech .title{text-shadow:4px 0 var(--acc),-2px 0 rgba(255,255,255,.35),6px 6px 0 #001a6e}
+.t-bold .title{text-shadow:6px 6px 0 var(--acc)}
+.strip{display:inline-block;background:var(--acc);color:var(--accInk);font-weight:800;font-size:19px;padding:8px 16px;transform:rotate(-1.2deg);margin-top:18px;max-width:840px}
+
+/* papel rasgado */
+.shd{filter:drop-shadow(8px 8px 0 var(--acc))}
+.paper{position:relative;background:var(--fg);color:var(--paperInk);padding:26px 28px 42px;
+  background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.4px);background-size:7px 7px}
+.torn-b{clip-path:polygon(0 0,100% 0,100% 94%,97% 98%,93% 95%,89% 100%,84% 95.5%,79% 99%,74% 94.5%,69% 99.5%,63% 95%,58% 99%,52% 94.5%,47% 100%,41% 95%,36% 99%,30% 94.5%,25% 99.5%,19% 95%,14% 99%,9% 94.5%,4% 99%,0 95%)}
+.tilt-l{transform:rotate(-1.3deg)} .tilt-r{transform:rotate(1.1deg)}
+.tape{position:absolute;z-index:3;width:120px;height:30px;background:var(--acc);opacity:.78;clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 45%)}
+.paper h4{font-family:var(--disp);font-style:var(--dispStyle);font-weight:var(--dispWeight);text-transform:var(--dispCase);font-size:22px;margin:14px 0 6px;display:inline-block;background:var(--acc);color:var(--accInk);padding:1px 8px;transform:rotate(-1deg)}
+.paper h4:first-child{margin-top:0}
+.paper p,.paper li{font-size:16.5px;line-height:1.45}
+.paper b{color:var(--paperInk)}
+.paper ul{list-style:none}
+.paper li{padding-left:22px;position:relative;margin:4px 0}
+.paper li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:10px;background:var(--acc);transform:rotate(45deg)}
+.t-tech .paper li::before{content:">";background:none;transform:none;top:0;color:var(--paperInk);font-family:var(--mono);font-weight:700;width:auto;height:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:30px;align-items:start}
+
+/* adesivos */
+.stack{margin-top:14px}
+.stk{display:inline-block;font-weight:900;font-size:13.5px;padding:4px 11px;margin:6px 6px 0 0;text-transform:uppercase;letter-spacing:.03em;border:2.5px solid var(--paperInk);background:var(--fg);color:var(--paperInk);box-shadow:3px 3px 0 var(--paperInk)}
+.stk:nth-child(odd){transform:rotate(-2.5deg)} .stk:nth-child(even){transform:rotate(1.8deg);background:var(--acc);color:var(--accInk)}
+
+/* explosões */
+.bursts{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.bw{filter:drop-shadow(6px 6px 0 var(--paperInk))}
+.t-bold .bw{filter:drop-shadow(6px 6px 0 var(--acc))}
+.burst{width:178px;height:178px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:var(--fg);color:var(--paperInk);
+  clip-path:polygon(50% 0,60% 14%,75% 5%,77% 22%,94% 20%,86% 36%,100% 46%,86% 57%,95% 73%,78% 75%,76% 93%,61% 85%,50% 100%,40% 85%,24% 94%,22% 76%,5% 74%,14% 57%,0 46%,14% 36%,6% 20%,23% 22%,25% 5%,40% 14%)}
+.burst.a{background:var(--acc);color:var(--accInk)}
+.t-tech .burst{clip-path:polygon(12% 0,100% 0,100% 88%,88% 100%,0 100%,0 12%);border-radius:0}
+.burst .n{font-family:var(--disp);font-style:var(--dispStyle);font-weight:var(--dispWeight);font-size:44px;line-height:1}
+.burst .l{font-size:11.5px;font-weight:800;line-height:1.15;margin-top:5px;max-width:118px}
+
+/* terminal */
+.term{background:var(--termBg);color:var(--termInk);border:3px solid var(--fg);box-shadow:8px 8px 0 var(--acc);font-family:var(--mono);font-size:14px}
+.t-bold .term{box-shadow:8px 8px 0 var(--fg)}
+.term .bar{display:flex;align-items:center;gap:7px;background:var(--barBg);color:var(--barInk);padding:6px 10px;font-weight:700;font-size:13px}
+.term .bar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--barInk);display:inline-block}
+.term .bar span{margin-left:8px}
+.term .body{padding:18px}
+.cm{opacity:.65} .hl{color:var(--hl);font-weight:700}
+
+/* fluxo */
+.flow{display:flex;align-items:center;gap:6px}
+.fs{flex:1;background:var(--fg);color:var(--paperInk);padding:8px 6px;text-align:center;font-family:var(--body);font-size:12.5px;font-weight:800;border:2px solid var(--fg)}
+.fs small{display:block;font-weight:600;font-family:var(--mono);font-size:11.5px;margin-top:3px}
+.fs.hot{background:var(--hl);color:#2a0016;border-color:var(--hl)}
+.fs.ext{background:transparent;color:var(--termInk);border:2px dashed var(--termInk)}
+.fs:nth-child(odd){transform:rotate(-2deg)} .fs:nth-child(4n+3){transform:rotate(2deg)}
+.fa{font-weight:900;color:var(--hl);font-size:20px}
+
+/* barras */
+.bars{display:flex;flex-direction:column;gap:14px}
+.brow{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;font-size:13.5px}
+.brow .tr{height:26px;border:2px solid var(--termInk)}
+.brow .f{height:100%}
+.brow .v{font-weight:700;text-align:right}
+.hatch{background:repeating-linear-gradient(45deg,var(--termInk) 0 5px,transparent 5px 11px);opacity:.6}
+
+/* índice */
+.chain{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.ck{background:var(--fg);color:var(--paperInk);border:3px solid var(--fg);box-shadow:5px 5px 0 var(--acc);padding:12px 16px;font-family:var(--disp);font-size:22px;text-transform:uppercase;text-align:center}
+.ck small{display:block;font-family:var(--body);font-size:12px;text-transform:none;font-weight:700}
+.ck.a{background:var(--acc);color:var(--accInk);border-color:var(--acc);box-shadow:5px 5px 0 var(--fg)}
+.ck:nth-child(1){transform:rotate(-3deg)} .ck:nth-child(3){transform:rotate(2deg)} .ck:nth-child(5){transform:rotate(-1.5deg)}
+.term table{width:100%;border-collapse:collapse}
+.term th{text-align:left;color:var(--hl);border-bottom:1px dashed currentColor;padding:5px 6px}
+.term td{padding:6px;border-bottom:1px dashed rgba(255,255,255,.18)}
+.warn{margin-top:22px;background:var(--acc);color:var(--accInk);box-shadow:6px 6px 0 var(--fg);padding:12px 16px 12px 22px;font-size:15px;transform:rotate(-1deg);position:relative}
+.warn b{font-family:var(--disp);font-style:var(--dispStyle);font-size:19px;text-transform:uppercase;margin-right:6px}
+.warn::before{content:"!";position:absolute;left:-18px;top:-18px;width:38px;height:38px;border-radius:50%;background:var(--fg);color:var(--paperInk);border:3px solid var(--acc);font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+
+/* timeline */
+.tlcard{background:var(--termBg);color:var(--termInk);padding:26px 26px 6px;box-shadow:8px 8px 0 var(--fg)}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:10px;top:6px;bottom:22px;width:5px;background:var(--hl)}
+.tli{position:relative;margin-bottom:24px}
+.tli::before{content:"";position:absolute;left:-33px;top:4px;width:20px;height:20px;background:var(--termBg);border:4px solid var(--hl);transform:rotate(45deg)}
+.tli.now::before{background:var(--hl)}
+.tli.next::before{border-style:dashed}
+.tli b{font-family:var(--disp);font-style:var(--dispStyle);font-weight:var(--dispWeight);font-size:32px}
+.tli .d{font-family:var(--mono);font-size:13px;color:var(--hl);margin-left:10px}
+.tli p{font-size:16px;opacity:.95;max-width:470px}
+
+/* iceberg */
+.sea{position:relative;background:linear-gradient(#016a2f,#012913);border:3px solid var(--fg);box-shadow:8px 8px 0 var(--acc);padding:14px 18px 20px;overflow:hidden}
+.sea::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(253,247,230,.14) 1.2px,transparent 1.7px);background-size:10px 10px}
+.wave{height:20px;margin:2px -18px 10px;background:radial-gradient(circle at 10px -2px,transparent 12px,var(--fg) 13px,var(--fg) 15px,transparent 16px) 0 0/20px 20px repeat-x}
+.lv{position:relative;display:flex;align-items:center;gap:12px;background:var(--fg);color:var(--paperInk);padding:7px 12px;margin:7px auto;font-weight:800;font-size:14px;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.lv i{font-style:normal;font-family:var(--disp);font-size:20px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--paperInk);color:var(--fg)}
+.lv small{font-weight:600;opacity:.8}
+.lv.top{background:var(--acc);color:var(--accInk);width:60%;margin-bottom:0;box-shadow:6px 6px 0 var(--fg)}
+.lv.top i{background:var(--fg);color:var(--acc)}
+.lv.l2{width:70%} .lv.l3{width:78%;opacity:.95} .lv.l4{width:86%;opacity:.9} .lv.l5{width:93%;opacity:.85} .lv.l6{width:100%;opacity:.8}
+.leg{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.leg span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;background:var(--fg);color:var(--paperInk);padding:3px 8px}
+.leg i{width:12px;height:12px;display:inline-block;border:2px solid var(--paperInk)}
+
+/* capa (tech) */
+.cover .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:center}
+.name{font-family:var(--disp);text-transform:uppercase;line-height:.92;font-size:118px;letter-spacing:-.04em;color:var(--fg);text-shadow:5px 0 var(--acc),8px 8px 0 #001a6e}
+.name small{display:block;font-size:40px;color:var(--acc);text-shadow:none;margin-bottom:8px}
+.cursor{display:inline-block;width:.5em;height:.12em;background:var(--acc);margin-left:6px;animation:blink 1s steps(1) infinite;vertical-align:baseline}
+@keyframes blink{50%{opacity:0}}
+.tag{display:inline-block;background:var(--acc);color:var(--accInk);font-weight:900;font-size:18px;padding:8px 14px;transform:rotate(-1.5deg);margin-top:26px;box-shadow:6px 6px 0 var(--fg)}
+.tickets{display:flex;flex-direction:column;gap:14px}
+.tk{display:flex;align-items:center;gap:16px;background:var(--fg);color:var(--paperInk);padding:12px 16px;cursor:pointer;box-shadow:6px 6px 0 var(--acc);transition:transform .15s;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 62%,8px 50%,0 38%)}
+.tk:nth-child(odd){transform:rotate(-1deg)} .tk:nth-child(even){transform:rotate(.8deg)}
+.tk:hover{transform:rotate(0) scale(1.03)}
+.tk .no{font-family:var(--disp);font-size:34px;line-height:1;background:var(--paperInk);color:var(--acc);padding:4px 10px}
+.tk b{font-family:var(--disp);font-size:21px;text-transform:uppercase;display:block;line-height:1.1}
+.tk small{font-size:13.5px;font-weight:600}
+.tk .th{font-size:11px;font-family:var(--mono);margin-left:auto;padding:2px 6px;border:2px solid var(--paperInk);white-space:nowrap}
+
+/* fecho */
+.final{background:#FC3B7F;padding:0;align-items:stretch}
+.band{position:absolute;left:-10%;width:120%;height:36%;transform:rotate(-6deg)}
+.final .wrap{display:flex;flex-direction:column;justify-content:center;padding:60px 70px}
+.thanks{font-family:"Bodoni MT","Didot",Georgia,serif;font-style:italic;font-weight:800;font-size:190px;line-height:.85;color:#FEF1CF;text-shadow:8px 8px 0 #0032A8;transform:rotate(-3deg)}
+.mottos{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px;max-width:1000px}
+.mottos span{font-size:24px;font-weight:800;padding:10px 18px}
+.mottos .m1{background:#0131CD;color:#fff;font-family:"OCR A Extended",Consolas,monospace;box-shadow:6px 6px 0 #B9FC01;transform:rotate(-2deg)}
+.mottos .m2{background:#FDF7E6;color:#016a2f;font-family:Bahnschrift,"Arial Narrow",Arial,sans-serif;text-transform:uppercase;box-shadow:6px 6px 0 #E71506;transform:rotate(1.5deg)}
+.mottos .m3{background:#FEF1CF;color:#0032A8;font-family:"Bodoni MT",Georgia,serif;font-style:italic;box-shadow:6px 6px 0 #FC3B7F;transform:rotate(-1deg)}
+.mottos .m4{background:#B9FC01;color:#0131CD;font-family:"OCR A Extended",Consolas,monospace;box-shadow:6px 6px 0 #fff;transform:rotate(2deg)}
+
+/* formas */
+.shape{position:absolute;z-index:1;pointer-events:none}
+.tri{width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-bottom:120px solid var(--acc)}
+.ring{width:150px;height:150px;border-radius:50%;border:16px solid var(--acc)}
+.plus{font-size:130px;line-height:1;font-weight:900;color:var(--acc);font-family:Arial,sans-serif}
+.bracket{font-family:var(--mono);font-size:220px;line-height:1;color:var(--acc);opacity:.85}
+
+/* nav */
+nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:10px}
+nav a{width:14px;height:14px;background:#fff;border:3px solid #111;display:block;transform:rotate(45deg)}
+nav a.on{background:#111;border-color:#fff;transform:rotate(45deg) scale(1.35)}
+.hud{position:fixed;left:18px;bottom:14px;z-index:60;font-family:var(--mono);font-size:12px;font-weight:700;background:#111;color:#fff;padding:4px 10px}
+
+/* animação */
+.pop{opacity:0;translate:0 24px;scale:.92}
+section.in .pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes pop{to{opacity:1;translate:0 0;scale:1}}
+section.in .glitch.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1) forwards,glitch .45s steps(2) .6s 1;animation-delay:calc(var(--d,0) * 90ms),.6s}
+@keyframes glitch{0%{transform:translate(0)}20%{transform:translate(-4px,2px) skewX(-6deg)}40%{transform:translate(4px,-2px)}60%{transform:translate(-2px,1px) skewX(4deg)}80%{transform:translate(2px,0)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pop{opacity:1;translate:0 0;scale:1}section.in .pop,section.in .glitch.pop{animation:none}.cursor{animation:none}}
+@media (max-width:1000px){.grid,.cover .wrap{grid-template-columns:1fr}.title{font-size:54px}.name{font-size:70px}.thanks{font-size:110px}section{padding:40px 24px}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<div class="hud" id="hud">← → / 0–6</div>
+
+<!-- CAPA · TECH -->
+<section class="cover t-tech" id="s0">
+  <div class="dots"></div>
+  <div class="shape bracket" style="left:30px;top:-30px">{</div>
+  <div class="shape bracket" style="right:60px;bottom:-60px">}</div>
+  <div class="slab" style="right:-140px;top:-80px;width:420px;height:160px;background:var(--acc);transform:rotate(14deg)"></div>
+  <div class="wrap">
+    <div>
+      <div class="label pop">&gt; top5 --projetos --2025-2026</div>
+      <div class="name glitch pop" style="--d:1"><small>Matheus</small>"Harvey"<br>Jeronimo<span class="cursor"></span></div>
+      <div class="tag pop" style="--d:2">Técnico de NPI · AGCO Mogi · automação + IA no chão de fábrica</div>
+    </div>
+    <div class="tickets" id="toc">
+      <div class="tk pop" style="--d:2" data-go="1"><span class="no">01</span><div><b>Ballooning + Dimens.IA</b><small>boleamento 4× mais rápido</small></div></div>
+      <div class="tk pop" style="--d:3" data-go="2"><span class="no">02</span><div><b>Cadastro de postos no JDE</b><small>32 h → 10 h</small></div></div>
+      <div class="tk pop" style="--d:4" data-go="3"><span class="no">03</span><div><b>Índice reverso de ITs</b><small>qual IT usa qual peça</small></div></div>
+      <div class="tk pop" style="--d:5" data-go="4"><span class="no">04</span><div><b>PFME.IA</b><small>agente de PFMEA, v1 → v2</small></div></div>
+      <div class="tk pop" style="--d:6" data-go="5"><span class="no">05</span><div><b>Iceberg dos tratores</b><small>painel pra reunião</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · OUSADO -->
+<section class="t-bold" id="s1">
+  <div class="dots"></div>
+  <div class="bignum">01</div>
+  <div class="slab" style="left:-80px;top:-40px;width:440px;height:120px;background:var(--acc);transform:rotate(-8deg)"></div>
+  <div class="shape ring" style="right:110px;top:40px;border-color:var(--fg)"></div>
+  <div class="wrap">
+    <div class="label pop">01 // DESENHO TÉCNICO + IA</div>
+    <div class="title glitch pop" style="--d:1">NPI Ballooning<br>Platform + Dimens.IA</div>
+    <div class="strip pop" style="--d:2">Minha plataforma de boleamento, com um agente de IA lendo as características do desenho.</div>
+    <div class="grid">
+      <div class="shd pop tilt-l" style="--d:3">
+        <div class="paper torn-b">
+          <h4>O problema</h4>
+          <p>Bolear e analisar um desenho levava cerca de 1 semana, tudo na mão, lento e com risco de erro.</p>
+          <h4>O que eu fiz</h4>
+          <ul>
+            <li>Plataforma em Python: bolear, numerar, editar em lote e exportar PDF padronizado.</li>
+            <li>Dimens.IA (Copilot Studio) estrutura as características do desenho boleado.</li>
+            <li>Revisão humana antes de ir para a Qualidade. Sempre.</li>
+          </ul>
+          <div class="stack"><span class="stk">Python</span><span class="stk">PyMuPDF</span><span class="stk">PySide6</span><span class="stk">Copilot Studio</span></div>
+        </div>
+        <div class="tape" style="top:-12px;left:40px;transform:rotate(-5deg)"></div>
+      </div>
+      <div>
+        <div class="bursts">
+          <div class="bw pop" style="--d:4"><div class="burst a"><div class="n">4×</div><div class="l">12 → 49 boleados por minuto</div></div></div>
+          <div class="bw pop" style="--d:5"><div class="burst"><div class="n">−76%</div><div class="l">5 s → 1,22 s por boleado</div></div></div>
+          <div class="bw pop" style="--d:6"><div class="burst a"><div class="n">R$0</div><div class="l">feito em casa, sem licença</div></div></div>
+        </div>
+        <div class="term pop" style="--d:7">
+          <div class="bar"><i></i><i></i><i></i><span>fluxo atual</span></div>
+          <div class="body">
+            <div class="flow">
+              <div class="fs ext">Desenho chega<small>1–2 dias</small></div><span class="fa">→</span>
+              <div class="fs hot">Bolear<small>~1 dia</small></div><span class="fa">→</span>
+              <div class="fs hot">Dimens.IA<small>~30 min</small></div><span class="fa">→</span>
+              <div class="fs">Revisão<small>~1 dia</small></div><span class="fa">→</span>
+              <div class="fs ext">Qualidade</div>
+            </div>
+            <p style="margin-top:14px"><span class="cm">ciclo:</span> ~1 semana → <span class="hl">2,5–4,5 dias</span><br><span class="cm">gargalo agora:</span> <span class="hl">fora da ferramenta</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · CONTEMPORÂNEO -->
+<section class="t-cont" id="s2">
+  <div class="dots"></div>
+  <div class="bignum">02</div>
+  <div class="slab" style="right:-100px;top:-30px;width:500px;height:130px;background:var(--acc);transform:rotate(9deg)"></div>
+  <div class="slab" style="left:-60px;bottom:-30px;width:300px;height:300px;border-radius:50%;background:var(--fg);opacity:.12"></div>
+  <div class="wrap">
+    <div class="label pop">02 // DADOS-MESTRES · JD EDWARDS</div>
+    <div class="title glitch pop" style="--d:1">Cadastro de postos<br>e KIT no JDE</div>
+    <div class="strip pop" style="--d:2">A pessoa decide o posto. O robô digita, registra e avisa o que deu errado.</div>
+    <div class="grid">
+      <div class="shd pop tilt-r" style="--d:3">
+        <div class="paper torn-b">
+          <h4>O problema</h4>
+          <p>Cadastrar uma pré-série levava 3–4 dias de digitação repetitiva. No Strain Index (Moore-Garg), a mão direita bateu <b>13,5</b>, nível perigoso.</p>
+          <h4>O que eu fiz</h4>
+          <ul>
+            <li>Excel de entrada, com a decisão feita antes por uma pessoa.</li>
+            <li>Robô em Python executa no JDE e grava log de exceções. Nada some calado.</li>
+            <li>O operador só dá um clique. A solução já foi para outros times.</li>
+          </ul>
+          <div class="stack"><span class="stk">Python</span><span class="stk">PyAutoGUI</span><span class="stk">Pandas</span><span class="stk">Tesseract</span></div>
+        </div>
+        <div class="tape" style="top:-12px;right:50px;transform:rotate(6deg)"></div>
+      </div>
+      <div>
+        <div class="bursts">
+          <div class="bw pop" style="--d:4"><div class="burst a"><div class="n">−69%</div><div class="l">32 h → 10 h por pré-série</div></div></div>
+          <div class="bw pop" style="--d:5"><div class="burst"><div class="n">−60%</div><div class="l">desperdício operacional</div></div></div>
+          <div class="bw pop" style="--d:6"><div class="burst a"><div class="n" style="font-size:30px">1 clique</div><div class="l">no lugar de horas de digitação</div></div></div>
+        </div>
+        <div class="term pop" style="--d:7">
+          <div class="bar"><i></i><i></i><i></i><span>postos cadastrados em 6 h</span></div>
+          <div class="body">
+            <div class="bars">
+              <div class="brow"><span>manual</span><div class="tr"><div class="f" style="width:28.6%;background:var(--termInk);opacity:.45"></div></div><span class="v">~825</span></div>
+              <div class="brow"><span>robô</span><div class="tr"><div class="f" style="width:76.9%;background:var(--hl)"></div></div><span class="v hl">2.215</span></div>
+              <div class="brow"><span>robô ideal</span><div class="tr"><div class="f hatch" style="width:100%"></div></div><span class="v">2.880</span></div>
+            </div>
+            <p style="margin-top:14px"><span class="cm">robô =</span> <span class="hl">268% do manual</span><br><span class="cm">−23% do ideal = limitação do próprio sistema</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · TECH -->
+<section class="t-tech" id="s3">
+  <div class="dots"></div>
+  <div class="bignum">03</div>
+  <div class="slab" style="left:-60px;bottom:-50px;width:460px;height:140px;background:var(--acc);transform:rotate(7deg)"></div>
+  <div class="shape bracket" style="right:70px;top:10px">&lt;/&gt;</div>
+  <div class="wrap">
+    <div class="label pop">&gt; 03 // rastreabilidade</div>
+    <div class="title glitch pop" style="--d:1">Índice reverso<br>de ITs</div>
+    <div class="strip pop" style="--d:2">Uma peça mudou. Quais instruções de trabalho ela afeta? Responde em segundos, todo mês.</div>
+    <div class="grid">
+      <div class="shd pop tilt-l" style="--d:3">
+        <div class="paper torn-b">
+          <h4>O problema</h4>
+          <p>Cada ECO/ECN, mudança de estrutura, segurança ou qualidade virava caça manual, IT por IT, para achar onde a peça aparece.</p>
+          <h4>O que eu fiz</h4>
+          <ul>
+            <li>Extração automática do conteúdo das ITs, com OCR quando o documento é imagem.</li>
+            <li>Índice invertido: Part Number → arquivo → local.</li>
+            <li>Roda todo mês e alimenta outras análises e os agentes de IA.</li>
+          </ul>
+          <div class="stack"><span class="stk">Python</span><span class="stk">Pandas</span><span class="stk">Tesseract</span><span class="stk">Regex</span><span class="stk">PyAutoGUI</span></div>
+        </div>
+        <div class="tape" style="top:-12px;left:60px;transform:rotate(-7deg)"></div>
+      </div>
+      <div>
+        <div class="chain pop" style="--d:4">
+          <div class="ck a">Peça<small>Part Number</small></div><span class="fa" style="color:var(--acc)">→</span>
+          <div class="ck">IT<small>arquivo</small></div><span class="fa" style="color:var(--acc)">→</span>
+          <div class="ck a">Local<small>pasta</small></div>
+        </div>
+        <div class="term pop" style="--d:5">
+          <div class="bar"><i></i><i></i><i></i><span>indice_reverso.csv · exemplo fictício</span></div>
+          <div class="body">
+            <table>
+              <tr><th>item</th><th>arquivo</th><th>local</th></tr>
+              <tr><td class="hl">PN-000123</td><td>IT_Cabine_P07.pdf</td><td>\\…\Cabines\</td></tr>
+              <tr><td class="hl">PN-000123</td><td>IT_Chassi_P12.pdf</td><td>\\…\Chassi\</td></tr>
+              <tr><td class="hl">PN-004567</td><td>IT_Motor_P03.pdf</td><td>\\…\Motor\</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="warn pop" style="--d:6"><b>Regra:</b>a peça estar na IT não prova que a revisão é a vigente. Antes de mexer em algo oficial, confiro revisão, data e validade.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · OUSADO -->
+<section class="t-bold" id="s4">
+  <div class="dots"></div>
+  <div class="bignum">04</div>
+  <div class="slab" style="right:-60px;top:-60px;width:380px;height:380px;border-radius:50%;background:var(--acc)"></div>
+  <div class="shape plus" style="left:40px;bottom:20px;color:var(--fg)">+</div>
+  <div class="wrap">
+    <div class="label pop">04 // QUALIDADE · IA COM FREIO DE MÃO</div>
+    <div class="title glitch pop" style="--d:1">PFME.IA</div>
+    <div class="strip pop" style="--d:2">Agente no Copilot Studio que ajuda a montar o PFMEA (AIAG-VDA) seguindo as regras da casa.</div>
+    <div class="grid">
+      <div class="shd pop tilt-r" style="--d:3">
+        <div class="paper torn-b">
+          <h4>O problema</h4>
+          <p>O PFMEA cobra norma, critérios de S/O/D/AP e regras internas. Quem está começando demora para pegar, e cada analista classifica de um jeito.</p>
+          <h4>O que eu fiz</h4>
+          <ul>
+            <li>Agente que organiza o raciocínio e justifica cada nota.</li>
+            <li>Base com as normativas atualizadas e os regramentos AGCO.</li>
+            <li>Faltou regra ou evidência? Ele não chuta.</li>
+          </ul>
+          <div class="stack"><span class="stk">Copilot Studio</span><span class="stk">SharePoint</span><span class="stk">AIAG-VDA</span></div>
+        </div>
+        <div class="tape" style="top:-12px;left:30px;transform:rotate(-4deg)"></div>
+      </div>
+      <div class="pop" style="--d:4">
+        <div class="tlcard">
+          <div class="tl">
+            <div class="tli"><b>v1</b><span class="d">11/2025 → 03/2026</span><p>Base de treinamento para aprendizes e estagiários.</p></div>
+            <div class="tli now"><b>v2 · no ar</b><span class="d">desde 05/2026</span><p>Normativas atualizadas e regras AGCO aplicadas.</p></div>
+            <div class="tli next"><b>v3 · estudo</b><span class="d">2027?</span><p>Possível integração com o PLATO, dependendo de acesso e treinamento.</p></div>
+          </div>
+        </div>
+        <div class="warn" style="margin-left:10px;margin-top:26px"><b>Freio:</b>o agente apoia, mas não aprova. Quem assina o PFMEA é gente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · CONTEMPORÂNEO -->
+<section class="t-cont" id="s5">
+  <div class="dots"></div>
+  <div class="bignum">05</div>
+  <div class="slab" style="left:-90px;top:-30px;width:520px;height:120px;background:var(--acc);transform:rotate(-6deg)"></div>
+  <div class="shape tri" style="right:70px;bottom:40px;transform:rotate(-15deg);border-bottom-color:var(--fg);opacity:.9"></div>
+  <div class="wrap">
+    <div class="label pop">05 // GESTÃO VISUAL</div>
+    <div class="title glitch pop" style="--d:1">Iceberg<br>dos tratores</div>
+    <div class="strip pop" style="--d:2">Painel web para TV na vertical: em que etapa está cada trator em retrabalho, e o que trava hoje.</div>
+    <div class="grid">
+      <div class="shd pop tilt-l" style="--d:3">
+        <div class="paper torn-b">
+          <h4>O problema</h4>
+          <p>O status ficava numa planilha. Na reunião, ninguém enxergava de relance onde cada trator estava nem o que estava parado.</p>
+          <h4>O que eu fiz</h4>
+          <ul>
+            <li>A planilha continua sendo a fonte, e o painel vira um iceberg em níveis.</li>
+            <li>Quanto melhor a condição, mais o trator sobe: o pátio é o fundo, a correção pós-inspeção é o topo.</li>
+            <li>Farol de status e linha do tempo com as metas do dia.</li>
+            <li>No GitHub Pages: abre em qualquer navegador.</li>
+          </ul>
+          <div class="stack"><span class="stk">HTML</span><span class="stk">CSS</span><span class="stk">JavaScript</span><span class="stk">GitHub Pages</span><span class="stk">Excel</span></div>
+        </div>
+        <div class="tape" style="top:-12px;right:40px;transform:rotate(5deg)"></div>
+      </div>
+      <div class="pop" style="--d:4">
+        <div class="lv top"><i>6</i>Correção pós-inspeção <small>· quase pronto</small></div>
+        <div class="sea">
+          <div class="wave"></div>
+          <div class="lv l2"><i>5</i>Inspeção final</div>
+          <div class="lv l3"><i>4</i>Retorno <small>· validação</small></div>
+          <div class="lv l4"><i>3</i>Retrabalho experimental <small>· um por vez</small></div>
+          <div class="lv l5"><i>2</i>Retrabalho condicional <small>· rodado, defletor, pintura</small></div>
+          <div class="lv l6"><i>1</i>Pátio <small>· Roll Test, Keeper · o fundo</small></div>
+        </div>
+        <div class="leg">
+          <span><i style="background:#E71506"></i>NOK</span><span><i style="background:#f2c200"></i>Andamento</span>
+          <span><i style="background:#bbb"></i>Aguardando</span><span><i style="background:#555"></i>Parado</span><span><i style="background:#018D3E"></i>Prioridade</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FECHO · AS TRÊS -->
+<section class="final" id="s6">
+  <div class="band" style="top:-6%;background:#FC3B7F"></div>
+  <div class="band" style="top:30%;background:#018D3E"></div>
+  <div class="band" style="top:66%;background:#0131CD;height:44%"></div>
+  <div class="wrap">
+    <div class="thanks pop">Valeu!</div>
+    <div class="mottos">
+      <span class="m1 pop" style="--d:1">&gt; processo antes da ferramenta</span>
+      <span class="m2 pop" style="--d:2">Script onde dá, IA onde precisa</span>
+      <span class="m3 pop" style="--d:3">A máquina prepara, a pessoa decide</span>
+      <span class="m4 pop" style="--d:4">perguntas? manda_</span>
+    </div>
+  </div>
+</section>
+
+<script>
+const secs=[...document.querySelectorAll('section')];
+const nav=document.getElementById('nav'), hud=document.getElementById('hud');
+secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;nav.appendChild(a);});
+const dots=[...nav.children]; let cur=0;
+const go=i=>{i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:'smooth'});};
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting&&e.intersectionRatio>.5){
+    cur=secs.indexOf(e.target);
+    secs.forEach(s=>s.classList.remove('in')); void e.target.offsetWidth; e.target.classList.add('in');
+    dots.forEach((d,j)=>d.classList.toggle('on',j===cur));
+    hud.textContent=String(cur).padStart(2,'0')+' / 06  ·  ← → / 0–6';
+  }}),{threshold:[.5]});
+secs.forEach(s=>io.observe(s));
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+  else if(/^[0-6]$/.test(e.key))go(+e.key);
+});
+document.querySelectorAll('#toc .tk').forEach(t=>t.addEventListener('click',()=>go(+t.dataset.go)));
+</script>
+</body>
+</html>
